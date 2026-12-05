@@ -1,0 +1,64 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+using AddressableReferencer.Editor.Settings;
+#if UNITY_6000_0_OR_NEWER
+using UnityEditor.Build.Profile;
+using UnityEditor.AddressableAssets;
+using UnityEditor.AddressableAssets.Build;
+using UnityEditor.AddressableAssets.Settings;
+using UnityEditor.AddressableAssets.Settings.GroupSchemas;
+using AddressableReferencer.Editor.Build;
+#endif
+
+namespace UnityBuilderAction
+{
+    public static class BuildScript
+    {
+        private static readonly string Eol = Environment.NewLine;
+
+        public static void Build()
+        {
+
+            string BuildScriptPath = AddressableAssetSettingsDefaultObject.Settings.DataBuilderFolder + "/" + typeof(BuildScriptReferenceMode).Name + ".asset";
+            Debug.Log($"Found script path at {BuildScriptPath}");
+            string guid = AssetDatabase.AssetPathToGUID(BuildScriptPath, AssetPathToGUIDOptions.OnlyExistingAssets);
+            Debug.Log($"Found script guid at {guid}");
+            if (string.IsNullOrEmpty(guid))
+                return;
+
+            var a = AssetDatabase.LoadAssetAtPath<BuildScriptReferenceMode>(BuildScriptPath);
+            var builderIndex = AddressableAssetSettingsDefaultObject.Settings.DataBuilders.IndexOf(a);
+
+            Debug.Log($"Found script builder id at {builderIndex}");
+            Debug.Log($"{AddressableReferencer.Editor.Settings.AddressableReferencerDefaultObject.EnvBuildPath}");
+
+            setProfile("CICD");
+
+            AddressableAssetSettingsDefaultObject.Settings.ActivePlayerDataBuilderIndex = builderIndex;
+
+            AddressableAssetSettings.BuildPlayerContent(out AddressablesPlayerBuildResult result);
+            bool success = string.IsNullOrEmpty(result.Error);
+			
+			if (!success){
+                    Console.WriteLine("Build failed! Error String: ${result.Error}");
+			} else {	
+                    Console.WriteLine("Build succeeded!");
+			}
+        }
+
+        static void setProfile(string profile)
+        {
+            string profileId = AddressableAssetSettingsDefaultObject.Settings.profileSettings.GetProfileId(profile);
+            if (String.IsNullOrEmpty(profileId))
+                Debug.LogWarning($"Couldn't find a profile named, {profile}, " +
+                                 $"using current profile instead.");
+            else
+                AddressableAssetSettingsDefaultObject.Settings.activeProfileId = profileId;
+        }
+    }
+}

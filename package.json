@@ -1,0 +1,25 @@
+{
+  "name": "io.github.silksoul-modding.weaversdk",
+  "version": "0.1.0",
+  "displayName": "WorldWeaver SDK",
+  "description": "",
+  "unity": "6000.0",
+  "documentationUrl": "",
+  "changelogUrl": "",
+  "licensesUrl": "",
+  "dependencies": {
+    "com.unity.addressables": "3.1.0"
+ },
+  "keywords": [],
+  "repository": {
+    "url": "https://github.com/Silksoul-Modding/WorldWeaver-SDK",
+    "type": "git",
+    "revision": "0.1.0"
+  },
+  "author": {
+    "name": "al3ks1s",
+    "email": "al3ks1sss@gmail.com",
+    "url": "https://github.com/Silksoul-Modding"
+  }
+}
+
