@@ -1,13 +1,17 @@
-using AddressableReferencer.Editor.Build;
-using AddressableReferencer.Editor.Settings;
 using System;
 using System.Linq;
 using System.Security.Policy;
 using UnityEditor;
+# if ADDRESSABLES
 using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Build;
 using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.AddressableAssets.Settings.GroupSchemas;
+#endif
+#if ADDRESSABLES_REFERENCER
+using AddressableReferencer.Editor.Build;
+using AddressableReferencer.Editor.Settings;
+#endif
 using UnityEngine;
 
 public class AddressablesBuilder

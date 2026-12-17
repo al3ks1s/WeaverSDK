@@ -21,7 +21,7 @@ namespace WeaverSDK.Editor.Settings
 
         public static WeaverSDKSettings Create(string folder, string assetName)
         {
-            CreateWorldWeaverDataFolder();
+            CreateWorldWeaverDataFolder(folder.Replace("Assets/", ""));
 
             WeaverSDKSettings settings = CreateInstance<WeaverSDKSettings>();
             string assetPath = $"{folder}/{assetName}.asset";
@@ -40,10 +40,10 @@ namespace WeaverSDK.Editor.Settings
             return settings;
         }
 
-        public static void CreateWorldWeaverDataFolder()
+        public static void CreateWorldWeaverDataFolder(string folderName)
         {
-            if (!AssetDatabase.IsValidFolder("Assets/WorldWeaverData"))
-                AssetDatabase.CreateFolder("Assets", "WorldWeaverData");
+            if (!AssetDatabase.IsValidFolder($"Assets/{folderName}"))
+                AssetDatabase.CreateFolder("Assets", folderName);
         }
          
         private static WeaverSDKSettings? _instance;
@@ -93,6 +93,8 @@ namespace WeaverSDK.Editor.Settings
 
         [Header("WeaverSDK Settings")]
 
+        public bool AutomaticPackageUpdate = false;
+        
         [Space(5f)]
         [Header("Mod Management Settings")]
 
@@ -101,12 +103,10 @@ namespace WeaverSDK.Editor.Settings
         {
             get
             {
-
-                
-
                 return !SilksongModSettings.SharedModExists;
             }
         }
+
 
 
 
